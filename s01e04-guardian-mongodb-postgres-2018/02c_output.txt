@@ -1,0 +1,35 @@
+Pager usage is off.
+CREATE INDEX
+ANALYZE
+--- data->tags ? tag7 with a jsonb_ops GIN index on the whole data column ---
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=483.274..487.397 rows=1 loops=1)
+   ->  Gather (actual time=483.154..487.389 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Partial Aggregate (actual time=476.859..476.860 rows=1 loops=3)
+               ->  Parallel Seq Scan on content (actual time=0.187..474.234 rows=13022 loops=3)
+                     Filter: ((data -> 'tags'::text) ? 'tag7'::text)
+                     Rows Removed by Filter: 786978
+ Planning Time: 1.610 ms
+ Execution Time: 487.735 ms
+(10 rows)
+
+DROP INDEX
+CREATE INDEX
+ANALYZE
+--- same query with a GIN index on the expression (data->tags) ---
+                                           QUERY PLAN                                            
+-------------------------------------------------------------------------------------------------
+ Aggregate (actual time=187.371..187.372 rows=1 loops=1)
+   ->  Bitmap Heap Scan on content (actual time=17.251..182.871 rows=39065 loops=1)
+         Recheck Cond: ((data -> 'tags'::text) ? 'tag7'::text)
+         Heap Blocks: exact=35488
+         ->  Bitmap Index Scan on content_tags_gin (actual time=6.132..6.132 rows=39065 loops=1)
+               Index Cond: ((data -> 'tags'::text) ? 'tag7'::text)
+ Planning Time: 0.468 ms
+ Execution Time: 187.461 ms
+(8 rows)
+
+DROP INDEX

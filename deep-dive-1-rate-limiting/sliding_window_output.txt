@@ -1,0 +1,6 @@
+Cloudflare's own example (50 per minute): 42 last minute, 18 this minute, 15 s into it
+  estimate = 42 x (60-15)/60 + 18 = 49.5
+Same boundary test as the fixed window:
+  10 sent just before the box changed: 10 allowed
+  10 sent just after: 0 allowed (estimate was 9.7 of 10)
+  5 s later: 5 of 10 allowed (old box now counts about half)

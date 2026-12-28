@@ -1,0 +1,758 @@
+{
+ "cpu": {
+  "policy": "cpu",
+  "first_new_server_serving": 150,
+  "overload_start": 31,
+  "recovered": 270,
+  "failed_total": 1837500,
+  "log": [
+   {
+    "t": 0,
+    "load": 5000,
+    "ready": 10,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": null
+   },
+   {
+    "t": 15,
+    "load": 7500,
+    "ready": 10,
+    "warming": 0,
+    "cpu": 75,
+    "failed_now": 0,
+    "decide": null
+   },
+   {
+    "t": 30,
+    "load": 10000,
+    "ready": 10,
+    "warming": 0,
+    "cpu": 100,
+    "failed_now": 0,
+    "decide": null
+   },
+   {
+    "t": 45,
+    "load": 12500,
+    "ready": 10,
+    "warming": 0,
+    "cpu": 100,
+    "failed_now": 2500,
+    "decide": null
+   },
+   {
+    "t": 60,
+    "load": 15000,
+    "ready": 10,
+    "warming": 8,
+    "cpu": 100,
+    "failed_now": 5000,
+    "decide": 18
+   },
+   {
+    "t": 75,
+    "load": 17500,
+    "ready": 10,
+    "warming": 8,
+    "cpu": 100,
+    "failed_now": 7500,
+    "decide": null
+   },
+   {
+    "t": 90,
+    "load": 20000,
+    "ready": 10,
+    "warming": 8,
+    "cpu": 100,
+    "failed_now": 10000,
+    "decide": null
+   },
+   {
+    "t": 105,
+    "load": 22500,
+    "ready": 10,
+    "warming": 8,
+    "cpu": 100,
+    "failed_now": 12500,
+    "decide": null
+   },
+   {
+    "t": 120,
+    "load": 25000,
+    "ready": 10,
+    "warming": 10,
+    "cpu": 100,
+    "failed_now": 15000,
+    "decide": 20
+   },
+   {
+    "t": 135,
+    "load": 25000,
+    "ready": 10,
+    "warming": 10,
+    "cpu": 100,
+    "failed_now": 15000,
+    "decide": null
+   },
+   {
+    "t": 150,
+    "load": 25000,
+    "ready": 18,
+    "warming": 2,
+    "cpu": 100,
+    "failed_now": 7000,
+    "decide": null
+   },
+   {
+    "t": 165,
+    "load": 25000,
+    "ready": 18,
+    "warming": 2,
+    "cpu": 100,
+    "failed_now": 7000,
+    "decide": null
+   },
+   {
+    "t": 180,
+    "load": 25000,
+    "ready": 18,
+    "warming": 18,
+    "cpu": 100,
+    "failed_now": 7000,
+    "decide": 36
+   },
+   {
+    "t": 195,
+    "load": 25000,
+    "ready": 18,
+    "warming": 18,
+    "cpu": 100,
+    "failed_now": 7000,
+    "decide": null
+   },
+   {
+    "t": 210,
+    "load": 25000,
+    "ready": 20,
+    "warming": 16,
+    "cpu": 100,
+    "failed_now": 5000,
+    "decide": null
+   },
+   {
+    "t": 225,
+    "load": 25000,
+    "ready": 20,
+    "warming": 16,
+    "cpu": 100,
+    "failed_now": 5000,
+    "decide": null
+   },
+   {
+    "t": 240,
+    "load": 25000,
+    "ready": 20,
+    "warming": 20,
+    "cpu": 100,
+    "failed_now": 5000,
+    "decide": 40
+   },
+   {
+    "t": 255,
+    "load": 25000,
+    "ready": 20,
+    "warming": 20,
+    "cpu": 100,
+    "failed_now": 5000,
+    "decide": null
+   },
+   {
+    "t": 270,
+    "load": 25000,
+    "ready": 36,
+    "warming": 4,
+    "cpu": 69,
+    "failed_now": 0,
+    "decide": null
+   },
+   {
+    "t": 285,
+    "load": 25000,
+    "ready": 36,
+    "warming": 4,
+    "cpu": 69,
+    "failed_now": 0,
+    "decide": null
+   },
+   {
+    "t": 300,
+    "load": 25000,
+    "ready": 36,
+    "warming": 25,
+    "cpu": 69,
+    "failed_now": 0,
+    "decide": 61
+   },
+   {
+    "t": 315,
+    "load": 25000,
+    "ready": 36,
+    "warming": 25,
+    "cpu": 69,
+    "failed_now": 0,
+    "decide": null
+   },
+   {
+    "t": 330,
+    "load": 25000,
+    "ready": 40,
+    "warming": 21,
+    "cpu": 62,
+    "failed_now": 0,
+    "decide": null
+   },
+   {
+    "t": 345,
+    "load": 25000,
+    "ready": 40,
+    "warming": 21,
+    "cpu": 62,
+    "failed_now": 0,
+    "decide": null
+   },
+   {
+    "t": 360,
+    "load": 25000,
+    "ready": 40,
+    "warming": 21,
+    "cpu": 62,
+    "failed_now": 0,
+    "decide": 53
+   },
+   {
+    "t": 375,
+    "load": 25000,
+    "ready": 40,
+    "warming": 21,
+    "cpu": 62,
+    "failed_now": 0,
+    "decide": null
+   },
+   {
+    "t": 390,
+    "load": 25000,
+    "ready": 61,
+    "warming": 0,
+    "cpu": 41,
+    "failed_now": 0,
+    "decide": null
+   }
+  ]
+ },
+ "req": {
+  "policy": "req",
+  "first_new_server_serving": 105,
+  "overload_start": 31,
+  "recovered": 135,
+  "failed_total": 667500,
+  "log": [
+   {
+    "t": 0,
+    "load": 5000,
+    "ready": 10,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 10
+   },
+   {
+    "t": 15,
+    "load": 7500,
+    "ready": 10,
+    "warming": 5,
+    "cpu": 75,
+    "failed_now": 0,
+    "decide": 15
+   },
+   {
+    "t": 30,
+    "load": 10000,
+    "ready": 10,
+    "warming": 10,
+    "cpu": 100,
+    "failed_now": 0,
+    "decide": 20
+   },
+   {
+    "t": 45,
+    "load": 12500,
+    "ready": 10,
+    "warming": 15,
+    "cpu": 100,
+    "failed_now": 2500,
+    "decide": 25
+   },
+   {
+    "t": 60,
+    "load": 15000,
+    "ready": 10,
+    "warming": 20,
+    "cpu": 100,
+    "failed_now": 5000,
+    "decide": 30
+   },
+   {
+    "t": 75,
+    "load": 17500,
+    "ready": 10,
+    "warming": 25,
+    "cpu": 100,
+    "failed_now": 7500,
+    "decide": 35
+   },
+   {
+    "t": 90,
+    "load": 20000,
+    "ready": 10,
+    "warming": 30,
+    "cpu": 100,
+    "failed_now": 10000,
+    "decide": 40
+   },
+   {
+    "t": 105,
+    "load": 22500,
+    "ready": 15,
+    "warming": 30,
+    "cpu": 100,
+    "failed_now": 7500,
+    "decide": 45
+   },
+   {
+    "t": 120,
+    "load": 25000,
+    "ready": 20,
+    "warming": 30,
+    "cpu": 100,
+    "failed_now": 5000,
+    "decide": 50
+   },
+   {
+    "t": 135,
+    "load": 25000,
+    "ready": 25,
+    "warming": 25,
+    "cpu": 100,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 150,
+    "load": 25000,
+    "ready": 30,
+    "warming": 20,
+    "cpu": 83,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 165,
+    "load": 25000,
+    "ready": 35,
+    "warming": 15,
+    "cpu": 71,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 180,
+    "load": 25000,
+    "ready": 40,
+    "warming": 10,
+    "cpu": 62,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 195,
+    "load": 25000,
+    "ready": 45,
+    "warming": 5,
+    "cpu": 56,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 210,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 225,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 240,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 255,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 270,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 285,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 300,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 315,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 330,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 345,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 360,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 375,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 390,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   }
+  ]
+ },
+ "pre": {
+  "policy": "pre",
+  "first_new_server_serving": null,
+  "overload_start": null,
+  "recovered": null,
+  "failed_total": 0,
+  "log": [
+   {
+    "t": 0,
+    "load": 5000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 10,
+    "failed_now": 0,
+    "decide": 10
+   },
+   {
+    "t": 15,
+    "load": 7500,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 15,
+    "failed_now": 0,
+    "decide": 15
+   },
+   {
+    "t": 30,
+    "load": 10000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 20,
+    "failed_now": 0,
+    "decide": 20
+   },
+   {
+    "t": 45,
+    "load": 12500,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 25,
+    "failed_now": 0,
+    "decide": 25
+   },
+   {
+    "t": 60,
+    "load": 15000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 30,
+    "failed_now": 0,
+    "decide": 30
+   },
+   {
+    "t": 75,
+    "load": 17500,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 35,
+    "failed_now": 0,
+    "decide": 35
+   },
+   {
+    "t": 90,
+    "load": 20000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 40,
+    "failed_now": 0,
+    "decide": 40
+   },
+   {
+    "t": 105,
+    "load": 22500,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 45,
+    "failed_now": 0,
+    "decide": 45
+   },
+   {
+    "t": 120,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 135,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 150,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 165,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 180,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 195,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 210,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 225,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 240,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 255,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 270,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 285,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 300,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 315,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 330,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 345,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 360,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 375,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   },
+   {
+    "t": 390,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "cpu": 50,
+    "failed_now": 0,
+    "decide": 50
+   }
+  ]
+ }
+}

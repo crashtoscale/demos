@@ -1,0 +1,6 @@
+GET then SET  | trial 1: allowed 50 of 50 (limit 10), counter ends at 6
+GET then SET  | trial 2: allowed 50 of 50 (limit 10), counter ends at 6
+GET then SET  | trial 3: allowed 50 of 50 (limit 10), counter ends at 3
+INCR (atomic) | trial 1: allowed 10 of 50 (limit 10), counter ends at 50
+INCR (atomic) | trial 2: allowed 10 of 50 (limit 10), counter ends at 50
+INCR (atomic) | trial 3: allowed 10 of 50 (limit 10), counter ends at 50

@@ -1,0 +1,2 @@
+check-then-book:    50 bookings for seat A-101
+conditional UPDATE: 1 x UPDATE 1, 49 x UPDATE 0 -> held by user15

@@ -1,0 +1,22 @@
+Pager usage is off.
+DROP TABLE
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+--- 11:00 switch: new store is primary. 11:05 journalist publishes a correction there ---
+UPDATE 1
+--- rollback check: would the old store give the right answer? ---
+ id  |    old_headline    |          new_headline          | same 
+-----+--------------------+--------------------------------+------
+ 101 | Budget 2018: final | Budget 2018: final (corrected) | f
+(1 row)
+
+--- reverse copy new -> old (same version rule) before pointing back ---
+INSERT 0 1
+ id  |          old_headline          | same 
+-----+--------------------------------+------
+ 101 | Budget 2018: final (corrected) | t
+(1 row)
+

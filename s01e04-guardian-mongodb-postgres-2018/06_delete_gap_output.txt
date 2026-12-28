@@ -1,0 +1,30 @@
+Pager usage is off.
+DROP TABLE
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 3
+INSERT 0 3
+--- hard delete of 102 in the old store after the copy ---
+DELETE 1
+ old_rows | new_rows 
+----------+----------
+        2 |        3
+(1 row)
+
+--- rows only in the new store (ghosts) ---
+ id  |   headline    
+-----+---------------
+ 102 | Old live blog
+(1 row)
+
+--- fix: delete is recorded as a tombstone (deleted=true, version+1), so the copy carries it ---
+INSERT 0 1
+INSERT 0 1
+ id  |   headline    | version | deleted 
+-----+---------------+---------+---------
+ 101 | Budget        |       1 | f
+ 102 | Old live blog |       2 | t
+ 103 | Sport         |       1 | f
+(3 rows)
+

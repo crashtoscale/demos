@@ -1,0 +1,17 @@
+Part 1: 12 requests in a row
+  request  1: count= 1 -> 200 OK
+  request  2: count= 2 -> 200 OK
+  request  3: count= 3 -> 200 OK
+  request  4: count= 4 -> 200 OK
+  request  5: count= 5 -> 200 OK
+  request  6: count= 6 -> 200 OK
+  request  7: count= 7 -> 200 OK
+  request  8: count= 8 -> 200 OK
+  request  9: count= 9 -> 200 OK
+  request 10: count=10 -> 200 OK
+  request 11: count=11 -> 429 Too Many Requests
+  request 12: count=12 -> 429 Too Many Requests
+Part 2: the boundary problem
+  10 sent at 9.5 s of the old box: 10 allowed
+  10 sent at 0.3 s of the new box: 10 allowed
+  20 requests allowed in 0.8 seconds, though the limit is 10 per 10 s

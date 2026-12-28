@@ -1,0 +1,6 @@
+t=0 s: a burst of 20 requests
+  allowed 10, rejected 10, tokens left 0.0
+t=3 s: 10 more requests
+  allowed 6, rejected 4
+steady traffic: 1 request every 0.4 s for 6 s (2.5 per second)
+  allowed 11 of 15

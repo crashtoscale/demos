@@ -1,0 +1,9 @@
+gc 1 @0.002s 8%: 0.093+0.98+0.042 ms clock, 0.37+0.12/0.68/1.2+0.17 ms cpu, 3->4->4 MB, 4 MB goal, 0 MB stacks, 0 MB globals, 4 P
+gc 2 @0.005s 8%: 0.031+1.4+0.037 ms clock, 0.12+0.072/1.1/1.8+0.15 ms cpu, 7->8->7 MB, 8 MB goal, 0 MB stacks, 0 MB globals, 4 P
+gc 3 @0.009s 10%: 0.037+2.6+0.11 ms clock, 0.14+0.11/2.1/4.1+0.46 ms cpu, 13->15->15 MB, 16 MB goal, 0 MB stacks, 0 MB globals, 4 P
+gc 4 @0.017s 10%: 0.034+3.8+0.050 ms clock, 0.13+0.058/3.6/6.9+0.20 ms cpu, 26->29->29 MB, 31 MB goal, 0 MB stacks, 0 MB globals, 4 P
+gc 5 @0.146s 4%: 0.043+19+0.22 ms clock, 0.17+0.056/19/38+0.89 ms cpu, 50->51->51 MB, 59 MB goal, 0 MB stacks, 0 MB globals, 4 P
+gc 6 @0.255s 4%: 0.039+23+0.006 ms clock, 0.15+0/23/62+0.026 ms cpu, 63->63->62 MB, 102 MB goal, 0 MB stacks, 0 MB globals, 4 P (forced)
+cache ready: 1000000 read states
+GC forced
+gc 7 @120.279s 0%: 0.051+59+0.046 ms clock, 0.20+0/59/0+0.18 ms cpu, 63->63->62 MB, 125 MB goal, 0 MB stacks, 0 MB globals, 4 P

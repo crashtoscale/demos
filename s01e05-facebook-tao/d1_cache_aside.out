@@ -1,0 +1,7 @@
+read 1: MISS   5.360 ms  -> '10'
+read 2: HIT    0.004 ms  -> '10'
+read 3: HIT    0.001 ms  -> '10'
+write: like added, DB -> 11, cache key deleted
+read 4: MISS   5.189 ms  -> '11'
+read 5: HIT    0.003 ms  -> '11'
+DB queries total: 4

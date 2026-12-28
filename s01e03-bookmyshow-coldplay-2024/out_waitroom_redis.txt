@@ -1,0 +1,15 @@
+> ZADD waitroom 1 rohan
+1
+> ZADD waitroom 2 neha
+1
+> ZADD waitroom 3 aman
+1
+> ZRANK waitroom aman
+2
+> ZPOPMIN waitroom 2
+rohan
+1
+neha
+2
+> ZRANK waitroom aman
+0

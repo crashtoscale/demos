@@ -1,0 +1,28 @@
+Pager usage is off.
+DROP TABLE
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+--- second edit lands in the same second (clock gives the same time) ---
+UPDATE 1
+ id  |      headline      |       updated_at       | version 
+-----+--------------------+------------------------+---------
+ 101 | Budget 2018: final | 2018-03-01 10:01:00+00 |       2
+(1 row)
+
+--- timestamp rule: update only if new_store.updated_at < incoming ---
+INSERT 0 0
+ id  |       new_headline       | version | same 
+-----+--------------------------+---------+------
+ 101 | Budget 2018: first draft |       1 | f
+(1 row)
+
+--- version rule: update only if new_store.version < incoming ---
+INSERT 0 1
+ id  |    new_headline    | version | same 
+-----+--------------------+---------+------
+ 101 | Budget 2018: final |       2 | t
+(1 row)
+

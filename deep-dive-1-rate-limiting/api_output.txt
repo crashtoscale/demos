@@ -1,0 +1,13 @@
+request 1: 200
+request 2: 200
+request 3: 200
+request 4: 200
+request 5: 200
+request 6: 429
+request 7: 429
+headers of a rejected request:
+HTTP/1.0 429 Too Many Requests
+Retry-After: 1
+X-RateLimit-Limit: 5
+X-RateLimit-Remaining: 0
+after 2 s: 200

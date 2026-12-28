@@ -1,0 +1,394 @@
+{
+ "fast": {
+  "mode": "fast",
+  "failed_total": 450000,
+  "lowest_servers": 20,
+  "log": [
+   {
+    "t": 0,
+    "load": 10000,
+    "ready": 20,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 15,
+    "load": 10000,
+    "ready": 20,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 30,
+    "load": 10000,
+    "ready": 20,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 45,
+    "load": 10000,
+    "ready": 20,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 60,
+    "load": 10000,
+    "ready": 20,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 75,
+    "load": 10000,
+    "ready": 20,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 90,
+    "load": 10000,
+    "ready": 20,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 105,
+    "load": 10000,
+    "ready": 20,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 120,
+    "load": 25000,
+    "ready": 20,
+    "warming": 30,
+    "failed_now": 5000
+   },
+   {
+    "t": 135,
+    "load": 25000,
+    "ready": 20,
+    "warming": 30,
+    "failed_now": 5000
+   },
+   {
+    "t": 150,
+    "load": 25000,
+    "ready": 20,
+    "warming": 30,
+    "failed_now": 5000
+   },
+   {
+    "t": 165,
+    "load": 25000,
+    "ready": 20,
+    "warming": 30,
+    "failed_now": 5000
+   },
+   {
+    "t": 180,
+    "load": 25000,
+    "ready": 20,
+    "warming": 30,
+    "failed_now": 5000
+   },
+   {
+    "t": 195,
+    "load": 25000,
+    "ready": 20,
+    "warming": 30,
+    "failed_now": 5000
+   },
+   {
+    "t": 210,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 225,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 240,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 255,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 270,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 285,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 300,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 315,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 330,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 345,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 360,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 375,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 390,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   }
+  ]
+ },
+ "stab": {
+  "mode": "stab",
+  "failed_total": 0,
+  "lowest_servers": 50,
+  "log": [
+   {
+    "t": 0,
+    "load": 10000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 15,
+    "load": 10000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 30,
+    "load": 10000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 45,
+    "load": 10000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 60,
+    "load": 10000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 75,
+    "load": 10000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 90,
+    "load": 10000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 105,
+    "load": 10000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 120,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 135,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 150,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 165,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 180,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 195,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 210,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 225,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 240,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 255,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 270,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 285,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 300,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 315,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 330,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 345,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 360,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 375,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   },
+   {
+    "t": 390,
+    "load": 25000,
+    "ready": 50,
+    "warming": 0,
+    "failed_now": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+Pager usage is off.
+--- Sample row (id 1234) ---
+  id  | author_id |      published_at      |                                                                           data                                                                            
+------+-----------+------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ 1234 |      1235 | 2000-01-04 10:16:00+00 | {"body": "Lorem ipsum text for article 1234", "tags": ["tag34", "tag2"], "status": "published", "section": "culture", "headline": "Headline number 1234"}
+(1 row)
+
+DROP INDEX
+--- Find one article by headline inside JSONB, NO index ---
+                                    QUERY PLAN                                    
+----------------------------------------------------------------------------------
+ Gather (actual time=756.159..761.183 rows=1 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   ->  Parallel Seq Scan on content (actual time=601.853..751.289 rows=0 loops=3)
+         Filter: (data @> '{"headline": "Headline number 1234567"}'::jsonb)
+         Rows Removed by Filter: 800000
+ Planning Time: 0.161 ms
+ Execution Time: 761.235 ms
+(8 rows)
+
+CREATE INDEX
+ANALYZE
+--- Same query WITH the GIN index ---
+                                      QUERY PLAN                                       
+---------------------------------------------------------------------------------------
+ Bitmap Heap Scan on content (actual time=0.030..0.031 rows=1 loops=1)
+   Recheck Cond: (data @> '{"headline": "Headline number 1234567"}'::jsonb)
+   Heap Blocks: exact=1
+   ->  Bitmap Index Scan on content_data_gin (actual time=0.014..0.014 rows=1 loops=1)
+         Index Cond: (data @> '{"headline": "Headline number 1234567"}'::jsonb)
+ Planning Time: 0.440 ms
+ Execution Time: 0.047 ms
+(7 rows)
+
+--- Index size ---
+ gin_index_size 
+----------------
+ 228 MB
+(1 row)
+

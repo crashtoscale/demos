@@ -1,0 +1,27 @@
+/strict/:
+  200 after 0.00 s
+  429 after 0.00 s
+  429 after 0.00 s
+  429 after 0.00 s
+  429 after 0.00 s
+  429 after 0.00 s
+  429 after 0.00 s
+  429 after 0.01 s
+/queue/:
+  200 after 0.00 s
+  200 after 0.50 s
+  200 after 1.00 s
+  200 after 1.50 s
+  200 after 2.00 s
+  429 after 0.00 s
+  429 after 0.00 s
+  429 after 0.00 s
+/burst/:
+  200 after 0.00 s
+  200 after 0.00 s
+  200 after 0.00 s
+  200 after 0.00 s
+  200 after 0.00 s
+  429 after 0.00 s
+  429 after 0.00 s
+  429 after 0.00 s

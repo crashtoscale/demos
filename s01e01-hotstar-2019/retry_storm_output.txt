@@ -1,0 +1,4 @@
+fixed 1 s retry    peak after the first second: 18,000 req/s   all served by t=9 s
+   requests per second, t=1..12: 18,000 16,000 14,000 12,000 10,000 8,000 6,000 4,000 2,000 0 0 0
+backoff + jitter   peak after the first second: 10,747 req/s   all served by t=37 s
+   requests per second, t=1..12: 8,978 10,747 3,762 3,985 4,150 2,738 910 962 974 981 745 613

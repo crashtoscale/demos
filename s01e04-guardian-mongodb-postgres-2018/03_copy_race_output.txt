@@ -1,0 +1,28 @@
+Pager usage is off.
+DROP TABLE
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+--- 10:00 copy job copies article 101 ---
+INSERT 0 1
+--- 10:01 journalist edits article 101 in the OLD store ---
+UPDATE 1
+--- Compare step: old vs new ---
+ id  |    old_headline    |       new_headline       | same 
+-----+--------------------+--------------------------+------
+ 101 | Budget 2018: final | Budget 2018: first draft | f
+(1 row)
+
+--- Plain re-copy fails: duplicate key ---
+psql:03_copy_race.sql:15: ERROR:  duplicate key value violates unique constraint "new_store_pkey"
+DETAIL:  Key (id)=(101) already exists.
+--- Safe re-copy: insert or update (upsert), only if the old copy is newer ---
+INSERT 0 1
+--- Running it twice changes nothing (idempotent) ---
+INSERT 0 0
+ id  |    old_headline    |    new_headline    | same 
+-----+--------------------+--------------------+------
+ 101 | Budget 2018: final | Budget 2018: final | t
+(1 row)
+

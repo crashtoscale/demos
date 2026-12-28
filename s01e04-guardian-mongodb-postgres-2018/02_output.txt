@@ -1,0 +1,84 @@
+Pager usage is off.
+--- A sample row (one article: real columns + a JSONB document) ---
+ id | author_id |      published_at      |                  jsonb_pretty                  
+----+-----------+------------------------+------------------------------------------------
+ 42 |        43 | 2000-01-01 02:48:00+00 | {                                             +
+    |           |                        |     "body": "Lorem ipsum text for article 42",+
+    |           |                        |     "tags": [                                 +
+    |           |                        |         "tag42",                              +
+    |           |                        |         "tag42"                               +
+    |           |                        |     ],                                        +
+    |           |                        |     "status": "published",                    +
+    |           |                        |     "section": "culture",                     +
+    |           |                        |     "headline": "Headline number 42"          +
+    |           |                        | }
+(1 row)
+
+--- Query 1: tag = tag7, NO index yet ---
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=577.737..584.366 rows=1 loops=1)
+   ->  Gather (actual time=577.607..584.354 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Partial Aggregate (actual time=573.197..573.198 rows=1 loops=3)
+               ->  Parallel Seq Scan on content (actual time=0.174..570.751 rows=13022 loops=3)
+                     Filter: (data @> '{"tags": ["tag7"]}'::jsonb)
+                     Rows Removed by Filter: 786978
+ Planning Time: 0.144 ms
+ Execution Time: 584.423 ms
+(10 rows)
+
+--- Add a GIN index on the JSONB column ---
+Timing is on.
+CREATE INDEX
+Time: 15521.712 ms (00:15.522)
+Timing is off.
+ANALYZE
+--- Query 1 again, WITH the GIN index ---
+                                           QUERY PLAN                                            
+-------------------------------------------------------------------------------------------------
+ Aggregate (actual time=226.807..226.808 rows=1 loops=1)
+   ->  Bitmap Heap Scan on content (actual time=15.041..220.533 rows=39065 loops=1)
+         Recheck Cond: (data @> '{"tags": ["tag7"]}'::jsonb)
+         Heap Blocks: exact=35488
+         ->  Bitmap Index Scan on content_data_gin (actual time=6.798..6.798 rows=39065 loops=1)
+               Index Cond: (data @> '{"tags": ["tag7"]}'::jsonb)
+ Planning Time: 0.466 ms
+ Execution Time: 226.843 ms
+(8 rows)
+
+--- Same question written with ->> : GIN index NOT used ---
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=183.768..188.442 rows=1 loops=1)
+   ->  Gather (actual time=183.662..188.433 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Partial Aggregate (actual time=178.586..178.587 rows=1 loops=3)
+               ->  Parallel Seq Scan on content (actual time=0.018..176.969 rows=13022 loops=3)
+                     Filter: ((data -> 'tags'::text) ? 'tag7'::text)
+                     Rows Removed by Filter: 786978
+ Planning Time: 0.086 ms
+ Execution Time: 188.476 ms
+(10 rows)
+
+--- Join: articles of one author (relational column + index) ---
+CREATE INDEX
+                                              QUERY PLAN                                               
+-------------------------------------------------------------------------------------------------------
+ HashAggregate (actual time=2.473..2.475 rows=1 loops=1)
+   Group Key: a.name
+   Batches: 1  Memory Usage: 24kB
+   ->  Nested Loop (actual time=0.262..2.207 rows=480 loops=1)
+         ->  Index Scan using authors_pkey on authors a (actual time=0.127..0.129 rows=1 loops=1)
+               Index Cond: (id = 77)
+         ->  Bitmap Heap Scan on content c (actual time=0.130..2.002 rows=480 loops=1)
+               Recheck Cond: (author_id = 77)
+               Heap Blocks: exact=480
+               ->  Bitmap Index Scan on content_author_idx (actual time=0.062..0.062 rows=480 loops=1)
+                     Index Cond: (author_id = 77)
+ Planning Time: 1.058 ms
+ Execution Time: 2.761 ms
+(13 rows)
+

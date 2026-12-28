@@ -1,0 +1,9 @@
+psql:01_setup.sql:2: NOTICE:  table "bookings" does not exist, skipping
+psql:01_setup.sql:2: NOTICE:  table "seats" does not exist, skipping
+neha checks A-101: FREE
+rohan checks A-101: FREE
+rohan: booked
+neha: booked
+--- bookings for A-101:
+A-101|rohan
+A-101|neha

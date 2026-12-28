@@ -1,0 +1,12 @@
+WITHOUT lease:
+  1. A: cache MISS
+  2. A: reads DB -> 10  (A is slow, hasn't set yet)
+  3. B: like added, DB -> 11, cache key deleted
+  4. A: SET cache = 10
+  5. C: cache HIT -> 10   DB says 11
+WITH lease:
+  1. A: cache MISS, gets lease token 1
+  2. A: reads DB -> 10  (A is slow, hasn't set yet)
+  3. B: like added, DB -> 11, cache key deleted, lease cancelled
+  4. A: SET with token 1 REJECTED (lease gone)
+  5. C: cache MISS -> DB -> 11

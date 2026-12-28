@@ -1,0 +1,2 @@
+every layer retries (3 attempts each)    final=503  app hits=3  api hits=9  db hits=27
+only the phone retries (3 attempts)      final=503  app hits=3  api hits=3  db hits=3

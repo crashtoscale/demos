@@ -1,0 +1,5 @@
+KV cache : read list 180,000 bytes, write back 180,036 bytes for 1 new like
+KV cache : 'latest 10 likes' needs the whole list -> 180,036 bytes
+TAO style: assoc_add writes 1 edge ~35 bytes
+TAO style: assoc_range(42, LIKED_BY, 0, 10) -> 10 edges, newest first: (99999, 1700009999) ...
+TAO style: assoc_count(42, LIKED_BY) -> 5001
