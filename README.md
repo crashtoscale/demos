@@ -14,5 +14,6 @@ Every number these demos print is **our own demo or example**, run on our machin
 | [deep-dive-1-rate-limiting](deep-dive-1-rate-limiting) | Deep Dive 1: Rate Limiting | Fixed and sliding windows, token bucket, nginx leaky bucket, race |
 | [deep-dive-2-retry-storm](deep-dive-2-retry-storm) | Deep Dive 2: Retry Storm | Retry multiplication, herd, retry storm, retry budget, circuit breaker |
 | [deep-dive-3-autoscaling](deep-dive-3-autoscaling) | Deep Dive 3: Autoscaling | Reactive vs scheduled scaling on a spike, scale-in too fast |
+| [deep-dive-4-p99-latency](deep-dive-4-p99-latency) | Deep Dive 4: p99 Latency | Average vs p99, merging percentiles, fan-out, coordinated omission, hedged requests |
 
 Most demos need only Python 3 (standard library). Where a demo needs PostgreSQL, Redis, nginx or Go, its folder README says so.
