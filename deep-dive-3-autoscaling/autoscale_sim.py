@@ -38,6 +38,15 @@ def run(policy):
             log.append(dict(t=t, load=round(L), ready=ready, warming=len(pending), cpu=round(cpu), failed_now=round(f), decide=decide))
     return dict(policy=policy, first_new_server_serving=first_new, overload_start=over, recovered=ok_again,
                 failed_total=round(failed), log=log)
+def indian(n):   # 1837500 -> 18,37,500
+    s = str(int(n)); head, tail = s[:-3], s[-3:]; parts = []
+    while len(head) > 2: parts.insert(0, head[-2:]); head = head[:-2]
+    return ",".join(([head] if head else []) + parts + [tail]) if len(s) > 3 else s
+if len(sys.argv) > 2 and sys.argv[1] == "--policy":   # one policy, one summary line (used in the video demo)
+    name = {"A": ("cpu", "CPU, every 60 s", 31), "B": ("req", "req/s, every 15 s", 34), "C": ("pre", "pre-scaled 50", 36)}[sys.argv[2]]
+    r = run(name[0]); col = f"\033[{name[2]}m"
+    print(f"policy {sys.argv[2]} ({name[1]}): failed = {col}{indian(r['failed_total'])}\033[0m requests")
+    sys.exit(0)
 out = {p: run(p) for p in ("cpu", "req", "pre")}
 json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "sim_output.json", "w"), indent=1)
 for p, r in out.items():

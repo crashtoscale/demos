@@ -1,0 +1,5 @@
+report on the 20,000,000-row table, no index: 938 ms
+result table rows: 192
+app query on result table (ORDER BY pnl DESC): 0.120 ms
+app query on result table (WHERE pnl < 0 ORDER BY symbol): 0.088 ms
+create 20,000 result tables: 15.4 s | pg_class+pg_attribute grew 102.7 MB

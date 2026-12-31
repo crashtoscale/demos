@@ -1,0 +1,6 @@
+rows in table: 20000000
+no index, parallel seq scan: 366.2 ms | rows returned 110 | plan ['Gather Merge', 'Sort', 'Seq Scan on trades']
+no index, 1 worker: 851.5 ms | rows returned 110 | plan ['Sort', 'Seq Scan on trades']
+index t_user_date size: 416 MB
+index (user_id, trade_date): 0.619 ms | rows returned 110 | pages touched 113 | plan ['Index Scan on trades using t_user_date']
+index (trade_date, user_id): 184.331 ms | pages touched 26591 | plan ['Index Scan on trades using t_date_user']

@@ -1,0 +1,70 @@
+### d1 no index (1 worker)
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Sort (actual rows=110 loops=1)
+   Sort Key: trade_date
+   Sort Method: quicksort  Memory: 31kB
+   ->  Seq Scan on trades (actual rows=110 loops=1)
+         Filter: ((trade_date >= '2024-04-01'::date) AND (trade_date <= '2025-03-31'::date) AND (user_id = 4242))
+         Rows Removed by Filter: 19999890
+(6 rows)
+
+### d1 index (user_id, trade_date)
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Index Scan using t_user_date on trades (actual rows=110 loops=1)
+   Index Cond: ((user_id = 4242) AND (trade_date >= '2024-04-01'::date) AND (trade_date <= '2025-03-31'::date))
+   Buffers: shared hit=110 read=3
+ Planning:
+   Buffers: shared hit=65 read=1
+(5 rows)
+
+### d1 index (trade_date, user_id)
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Index Scan using t_date_user on trades (actual rows=110 loops=1)
+   Index Cond: ((trade_date >= '2024-04-01'::date) AND (trade_date <= '2025-03-31'::date) AND (user_id = 4242))
+   Buffers: shared hit=112 read=26479
+ Planning:
+   Buffers: shared hit=67 read=4
+(5 rows)
+
+### d3 seq
+                       QUERY PLAN                        
+---------------------------------------------------------
+ Aggregate (actual rows=1 loops=1)
+   ->  Seq Scan on trades (actual rows=16995928 loops=1)
+         Filter: (exchange = 'NSE'::text)
+         Rows Removed by Filter: 3004072
+(4 rows)
+
+### d3 forced index
+                               QUERY PLAN                               
+------------------------------------------------------------------------
+ Aggregate (actual rows=1 loops=1)
+   ->  Index Scan using t_exch on trades (actual rows=16995928 loops=1)
+         Index Cond: (exchange = 'NSE'::text)
+(3 rows)
+
+### d4 partitions
+                                         QUERY PLAN                                          
+---------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1 loops=1)
+   ->  Seq Scan on trades_p_202406 trades_p (actual rows=822791 loops=1)
+         Filter: ((trade_date >= '2024-06-01'::date) AND (trade_date <= '2024-06-30'::date))
+(3 rows)
+
+### d5 result table
+NOTICE:  table "get_profit_user4242" does not exist, skipping
+ rows 
+------
+  192
+(1 row)
+
+ symbol  | trades |    pnl     
+---------+--------+------------
+ SYM1870 |      1 | 1335578.30
+ SYM1923 |      1 | 1249220.30
+ SYM1498 |      1 | 1240443.60
+(3 rows)
+

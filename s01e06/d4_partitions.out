@@ -1,0 +1,3 @@
+partitions: 24
+trades: 1224 ms | scans ['Seq Scan on trades']
+trades_p: 157 ms | scans ['Seq Scan on trades_p_202406']

@@ -1,0 +1,4 @@
+0 indexes: insert 2,000,000 rows = 1.2 s | 0 bytes indexes, 1559 MB table
+1 indexes: insert 2,000,000 rows = 10.4 s | 572 MB indexes, 1559 MB table
+3 indexes: insert 2,000,000 rows = 20.1 s | 907 MB indexes, 1559 MB table
+6 indexes: insert 2,000,000 rows = 43.5 s | 2081 MB indexes, 1559 MB table

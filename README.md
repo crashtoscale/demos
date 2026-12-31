@@ -11,9 +11,11 @@ Every number these demos print is **our own demo or example**, run on our machin
 | [s01e03-bookmyshow-coldplay-2024](s01e03-bookmyshow-coldplay-2024) | Episode 3: BookMyShow Coldplay 2024 | Seat races in PostgreSQL, token bucket, Redis waiting room |
 | [s01e04-guardian-mongodb-postgres-2018](s01e04-guardian-mongodb-postgres-2018) | Episode 4 and its Lab: Guardian 2018 | JSONB, GIN indexes, EXPLAIN ANALYZE, safe copy, upserts, tombstones |
 | [s01e05-facebook-tao](s01e05-facebook-tao) | Episode 5: Facebook TAO | Look-aside cache, stale sets, leases, thundering herd, tiers |
+| [s01e06](s01e06) | Episode 6: Zerodha's Postgres | Composite indexes, write cost of indexes, seq scan vs index, partitions, one table per report |
+| [s01dd5-gc-pauses](s01dd5-gc-pauses) | Deep Dive 5: GC Pauses | Go GC cost with and without pointers, latency during GC, GOGC and GOMEMLIMIT, the same load in Rust |
 | [deep-dive-1-rate-limiting](deep-dive-1-rate-limiting) | Deep Dive 1: Rate Limiting | Fixed and sliding windows, token bucket, nginx leaky bucket, race |
 | [deep-dive-2-retry-storm](deep-dive-2-retry-storm) | Deep Dive 2: Retry Storm | Retry multiplication, herd, retry storm, retry budget, circuit breaker |
 | [deep-dive-3-autoscaling](deep-dive-3-autoscaling) | Deep Dive 3: Autoscaling | Reactive vs scheduled scaling on a spike, scale-in too fast |
 | [deep-dive-4-p99-latency](deep-dive-4-p99-latency) | Deep Dive 4: p99 Latency | Average vs p99, merging percentiles, fan-out, coordinated omission, hedged requests |
 
-Most demos need only Python 3 (standard library). Where a demo needs PostgreSQL, Redis, nginx or Go, its folder README says so.
+Most demos need only Python 3 (standard library). Where a demo needs PostgreSQL, Redis, nginx, Go or Rust, its folder README says so.

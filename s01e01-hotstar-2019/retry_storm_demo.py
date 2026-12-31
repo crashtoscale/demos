@@ -26,7 +26,11 @@ fixed = lambda attempt: 1                                         # retry after 
 def backoff_jitter(attempt, base=1, cap=32):                      # exponential backoff + full jitter
     return 1 + int(random.uniform(0, min(cap, base * 2 ** attempt)))
 
+import sys
+tty = sys.stdout.isatty()
+def paint(s, code): return f"\033[{code}m{s}\033[0m" if tty else s   # colours only in a terminal
+print(f"{CLIENTS:,} phones fail at once; server serves {CAPACITY:,}/s")
 for name, f in (("fixed 1 s retry", fixed), ("backoff + jitter", backoff_jitter)):
     per, done = run(f)
-    print(f"{name:18s} peak after the first second: {max(per[1:]):6,d} req/s   all served by t={done} s")
-    print("   requests per second, t=1..12:", " ".join(f"{x:,}" for x in per[1:13]))
+    hue = "31" if f is fixed else "36"
+    print(f"{name:16s} peak {paint(f'{max(per[1:]):,}', hue)}/s  extra retries {paint(f'{sum(per) - CLIENTS:,}', hue)}  done t={done} s")
