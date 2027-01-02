@@ -16,8 +16,9 @@ psql("CREATE INDEX t_user_date ON trades (user_id, trade_date); ANALYZE trades;"
 # catalog cost of many tables
 before = psql("SELECT pg_total_relation_size('pg_attribute')+pg_total_relation_size('pg_class')")
 t0 = time.perf_counter()
-psql("DO $$ BEGIN FOR i IN 1..20000 LOOP EXECUTE format('CREATE TABLE job_%s (symbol text, trades bigint, pnl numeric)', i); COMMIT; END LOOP; END $$;")
+psql("DO $$ BEGIN FOR i IN 1..20000 LOOP EXECUTE format('CREATE TABLE IF NOT EXISTS job_%s (symbol text, trades bigint, pnl numeric)', i); COMMIT; END LOOP; END $$;")
 dt = time.perf_counter() - t0
 after = psql("SELECT pg_total_relation_size('pg_attribute')+pg_total_relation_size('pg_class')")
 print(f"create 20,000 result tables: {dt:.1f} s | pg_class+pg_attribute grew {(int(after)-int(before))/1e6:.1f} MB")
-psql("DO $$ BEGIN FOR i IN 1..20000 LOOP EXECUTE format('DROP TABLE job_%s', i); COMMIT; END LOOP; END $$; DROP TABLE job_pnl_user4242;")
+psql("DO $$ BEGIN FOR i IN 1..20000 LOOP EXECUTE format('DROP TABLE IF EXISTS job_%s', i); COMMIT; END LOOP; END $$;")
+psql("DROP TABLE job_pnl_user4242;")

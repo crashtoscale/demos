@@ -1,9 +1,9 @@
 # OUR DEMO: a tiny ticket API with a token-bucket limiter in front (Python standard library + Redis).
 # Each API key gets a bucket of 5 tokens, refilled at 1 token per second.
-import time, math, redis
+import os, time, math, redis
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-r = redis.Redis(port=6390, decode_responses=True)
-bucket = r.register_script(open("token_bucket.lua").read())
+r = redis.Redis(host=os.environ.get("REDIS_HOST", "localhost"), port=int(os.environ.get("REDIS_PORT", "6379")), decode_responses=True)
+bucket = r.register_script(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "token_bucket.lua")).read())
 CAP, RATE = 5, 1
 
 class API(BaseHTTPRequestHandler):
@@ -21,4 +21,5 @@ class API(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(body)
     def log_message(self, *a): pass
 
+print("ticket API on http://127.0.0.1:8090/seats (Ctrl+C to stop)", flush=True)
 ThreadingHTTPServer(("127.0.0.1", 8090), API).serve_forever()

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Waiting room as a Redis sorted set. Score = the order each user joined (a real system would use the join time). OUR EXAMPLE (not BookMyShow's code).
-R="redis-cli -p 6399"
+R="redis-cli -h ${REDIS_HOST:-localhost} -p ${REDIS_PORT:-6379}"   # defaults match the Docker command in README.md
 $R DEL waitroom >/dev/null
 echo "> ZADD waitroom 1 rohan"; $R ZADD waitroom 1 rohan
 echo "> ZADD waitroom 2 neha";  $R ZADD waitroom 2 neha

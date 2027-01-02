@@ -1,6 +1,9 @@
 #!/bin/bash
 # Same two buyers, one conditional UPDATE each: check + reserve in one step. OUR EXAMPLE.
-PSQL="psql -h /tmp/pg3 -p 5498 -U demo -d postgres"
+cd "$(dirname "$0")"
+# Connection: defaults match the Docker command in README.md. Override with PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE.
+export PGHOST="${PGHOST:-localhost}" PGPORT="${PGPORT:-5432}" PGUSER="${PGUSER:-postgres}" PGPASSWORD="${PGPASSWORD:-postgres}" PGDATABASE="${PGDATABASE:-postgres}"
+PSQL="psql -X"
 $PSQL -qAt -f 01_setup.sql >/dev/null
 hold() {  # $1 = user
   out=$($PSQL -c "UPDATE seats SET status='HELD', held_by='$1', held_until=now() + interval '10 minutes'

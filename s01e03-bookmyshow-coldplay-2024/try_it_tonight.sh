@@ -1,5 +1,9 @@
 #!/bin/bash
-# Crash to Scale S01E03: try it tonight (OUR EXAMPLE, Postgres 16). Set PGHOST/PGUSER/PGDATABASE for your own Postgres.
+# Crash to Scale S01E03: try it tonight (OUR EXAMPLE, Postgres 16).
+cd "$(dirname "$0")"
+# Connection: defaults match the Docker command in README.md. Override with PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE.
+export PGHOST="${PGHOST:-localhost}" PGPORT="${PGPORT:-5432}" PGUSER="${PGUSER:-postgres}" PGPASSWORD="${PGPASSWORD:-postgres}" PGDATABASE="${PGDATABASE:-postgres}"
+psql -qc "DROP TABLE IF EXISTS bookings, seats"   # start clean, so you can run it again
 psql -c "CREATE TABLE seats (seat_id text PRIMARY KEY, status text DEFAULT 'FREE');
          CREATE TABLE bookings (seat_id text);
          INSERT INTO seats VALUES ('A-101');"

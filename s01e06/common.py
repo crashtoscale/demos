@@ -1,8 +1,11 @@
-"""OUR DEMO helpers: run SQL on the local PostgreSQL 16 (socket /tmp, user postgres)."""
-import json, re, statistics, subprocess
+"""OUR DEMO helpers: run SQL on PostgreSQL 16 with the psql client.
+Connection defaults match the Docker command in README.md; override with PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE."""
+import json, os, re, statistics, subprocess
+for k, v in {"PGHOST": "localhost", "PGPORT": "5432", "PGUSER": "postgres", "PGPASSWORD": "postgres", "PGDATABASE": "postgres"}.items():
+    os.environ.setdefault(k, v)
 
 def psql(sql, quiet=True):
-    r = subprocess.run(["psql", "-h", "/tmp", "-U", "postgres", "-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-c", sql],
+    r = subprocess.run(["psql", "-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-c", sql],
                        capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(r.stderr)

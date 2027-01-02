@@ -107,7 +107,7 @@ func main() {
 	out := []float64{}
 	for b := 0; b < int(dur/time.Millisecond)/10; b++ { out = append(out, series[b]) }
 	js, _ := json.Marshal(map[string]interface{}{"mode": mode, "gc": gcLog, "max_us_per_10ms": out})
-	os.WriteFile("lat2_"+mode+".json", js, 0644)
+	os.WriteFile("lat3_"+mode+".json", js, 0644)
 	names := []string{"/cpu/classes/gc/mark/assist:cpu-seconds", "/cpu/classes/gc/mark/dedicated:cpu-seconds", "/cpu/classes/gc/mark/idle:cpu-seconds", "/cpu/classes/gc/pause:cpu-seconds", "/cpu/classes/gc/total:cpu-seconds", "/cpu/classes/user:cpu-seconds"}
 	ss := make([]metrics.Sample, len(names)); for i := range names { ss[i].Name = names[i] }
 	metrics.Read(ss)

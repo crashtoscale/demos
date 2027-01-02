@@ -1,2 +1,9 @@
 __pycache__/
 *.pyc
+.venv/
+client_stats.json
+s01dd5-gc-pauses/go/lat2_*.json
+s01dd5-gc-pauses/go/lat3_*.json
+s01dd5-gc-pauses/rust/lat_rust.json
+s01dd5-gc-pauses/rust/target/
+s01dd5-gc-pauses/rust/Cargo.lock

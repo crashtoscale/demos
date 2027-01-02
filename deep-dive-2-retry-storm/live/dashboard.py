@@ -1,5 +1,5 @@
 # Live dashboard: reads the server's /stats and the client's numbers once a second.
-import json, os, time, urllib.request, collections, sys
+import json, os, shutil, time, urllib.request, collections, sys
 
 E = "\033["; RST = E + "0m"
 BLUE, TEAL, AMBER, ORANGE, GRAY, PAPER = E+"94m", E+"96m", E+"93m", E+"91m", E+"90m", E+"97m"
@@ -38,7 +38,7 @@ while True:
         hist.append({"in": s["arrived"] - last["arrived"], "ok": c.get("ok", 0),
                      "queue": s["queue"], "cap": s["cap"], "retries": c.get("retries", 0)})
     last = s
-    w, h = os.get_terminal_size()
+    w, h = shutil.get_terminal_size()
     n = max(10, w - 8)
     vals = list(hist)[-n:]
     vals = [None] * (n - len(vals)) + vals

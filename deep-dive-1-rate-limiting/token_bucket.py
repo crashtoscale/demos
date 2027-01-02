@@ -1,7 +1,7 @@
 # OUR DEMO: bucket holds 10 tokens, 2 new tokens every second, one token per request.
-import time, redis
-r = redis.Redis(port=6390, decode_responses=True); r.delete("tb:user42")
-script = r.register_script(open("token_bucket.lua").read())
+import os, time, redis
+r = redis.Redis(host=os.environ.get("REDIS_HOST", "localhost"), port=int(os.environ.get("REDIS_PORT", "6379")), decode_responses=True); r.delete("tb:user42")
+script = r.register_script(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "token_bucket.lua")).read())
 CAP, RATE = 10, 2
 def ask(): return script(keys=["tb:user42"], args=[CAP, RATE, time.time()])
 

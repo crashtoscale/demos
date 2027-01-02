@@ -1,7 +1,7 @@
 # OUR DEMO: sliding window counter (the two-counter estimate Cloudflare described in 2017).
 # estimate = previous_box_count * (part of previous box still inside the last WINDOW seconds) + current_box_count
-import time, redis
-r = redis.Redis(port=6390, decode_responses=True)
+import os, time, redis
+r = redis.Redis(host=os.environ.get("REDIS_HOST", "localhost"), port=int(os.environ.get("REDIS_PORT", "6379")), decode_responses=True)
 LIMIT, WINDOW = 10, 10
 
 def allow(user):
@@ -16,7 +16,7 @@ def allow(user):
 
 print("Cloudflare's own example (50 per minute): 42 last minute, 18 this minute, 15 s into it")
 print(f"  estimate = 42 x (60-15)/60 + 18 = {42*(60-15)/60 + 18}")
-r.flushdb()
+r.delete(*r.keys("sw:user42:*") or ["sw:none"])          # clear only this demo's keys
 now = time.time(); edge = (now // WINDOW + 1) * WINDOW
 time.sleep(edge - now - 0.5)
 a = sum(allow("user42")[0] for _ in range(10))

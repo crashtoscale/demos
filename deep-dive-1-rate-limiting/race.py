@@ -1,12 +1,12 @@
 # OUR DEMO: why the counter must be atomic. 50 requests arrive at the same moment, limit 10.
-import threading, redis
+import os, threading, redis
 LIMIT, N = 10, 50
 
 def run(mode):
-    r = redis.Redis(port=6390, decode_responses=True); r.delete("rl:race")
+    r = redis.Redis(host=os.environ.get("REDIS_HOST", "localhost"), port=int(os.environ.get("REDIS_PORT", "6379")), decode_responses=True); r.delete("rl:race")
     allowed = []; gate = threading.Barrier(N)
     def one():
-        c = redis.Redis(port=6390, decode_responses=True)
+        c = redis.Redis(host=os.environ.get("REDIS_HOST", "localhost"), port=int(os.environ.get("REDIS_PORT", "6379")), decode_responses=True)
         gate.wait()                                   # everyone starts together
         if mode == "naive":                           # read, then write: two steps
             n = int(c.get("rl:race") or 0)

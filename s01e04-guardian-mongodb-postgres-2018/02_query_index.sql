@@ -1,4 +1,5 @@
 \pset pager off
+DROP INDEX IF EXISTS content_data_gin; DROP INDEX IF EXISTS content_author_idx;   -- start clean, so you can run it again
 \echo '--- A sample row (one article: real columns + a JSONB document) ---'
 SELECT id, author_id, published_at, jsonb_pretty(data) FROM content WHERE id = 42;
 \echo '--- Query 1: tag = tag7, NO index yet ---'

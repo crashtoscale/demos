@@ -6,12 +6,16 @@ Every number in the video marked OUR DEMO comes from these programs. They were r
 
 Discord's own numbers are in their post, "Why Discord is switching from Go to Rust" (2020). These demos are ours, not Discord's code.
 
+**Needs:** Go 1.23 or newer, Rust stable with cargo, about 1 GB of free memory, 4 CPU cores or more for steady numbers. No other packages. Demos 2 and 3 run for 30 s each.
+
 ## Demo 1: does GC cost depend on pointers? (`go/scan.go`)
 5,000,000 Read-State-like entries in two layouts: with pointers, and with no pointers inside.
 
-    cd go
+    cd s01dd5-gc-pauses/go
     GODEBUG=gctrace=1 go run scan.go ptr
     GODEBUG=gctrace=1 go run scan.go flat
+
+The short one-line version typed in the video: `SUMMARY=1 go run scan.go ptr` and `SUMMARY=1 go run scan.go flat`.
 
 Our run: pointer map 277 MB, one GC cycle about 74 ms. No-pointer map 320 MB, about 1.4 ms.
 
@@ -30,13 +34,17 @@ Small cache, lots of short-lived garbage, no forced GC. Arguments: mode, entries
     FORCEGC=0 GOGC=400 go run lat3.go flat 100000 8192
     FORCEGC=0 GOGC=off GOMEMLIMIT=1GiB go run lat3.go flat 100000 8192
 
-Our runs: 113, 29 and 6 GC cycles in 30 s.
+Our runs: 113, 29 and 6 GC cycles in 30 s. Each run writes `lat3_<mode>.json`.
 
 ## Demo 4: the same load in Rust, no GC (`rust/`)
 
-    cd rust
+    cd ../rust
     cargo run --release
 
-Our runs: p99 about 0.04 to 0.05 ms, no periodic spikes. Dropping the whole 5-million-entry map at once took 314 to 397 ms.
+Our runs: p99 about 0.04 to 0.05 ms, no periodic spikes. Dropping the whole 5-million-entry map at once took 314 to 397 ms. Writes `lat_rust.json`.
 
 Full numbers: `RESULTS.md`.
+
+## Clean up
+
+Delete the `*.json` files the runs write, and `rust/target/` (the Rust build).

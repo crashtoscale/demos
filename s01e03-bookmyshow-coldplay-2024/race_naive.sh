@@ -1,6 +1,9 @@
 #!/bin/bash
 # Two buyers, check-then-book, run at the same moment. OUR EXAMPLE.
-PSQL="psql -h /tmp/pg3 -p 5498 -U demo -d postgres -qAt"
+cd "$(dirname "$0")"
+# Connection: defaults match the Docker command in README.md. Override with PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE.
+export PGHOST="${PGHOST:-localhost}" PGPORT="${PGPORT:-5432}" PGUSER="${PGUSER:-postgres}" PGPASSWORD="${PGPASSWORD:-postgres}" PGDATABASE="${PGDATABASE:-postgres}"
+PSQL="psql -X -qAt"
 $PSQL -f 01_setup.sql >/dev/null
 buy() {  # $1 = user
   s=$($PSQL -c "SELECT status FROM seats WHERE seat_id='A-101';")
